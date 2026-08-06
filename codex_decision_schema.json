@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": ["IGNORE", "RESPOND", "FLAG", "ESCALATE"]
+    },
+    "proposed_text": {"type": "string", "maxLength": 180},
+    "rationale": {"type": "string", "maxLength": 280},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "relevant_event_ids": {
+      "type": "array",
+      "items": {"type": "string"},
+      "maxItems": 8
+    },
+    "safety_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "HARASSMENT",
+          "PRIVATE_DATA",
+          "MODERATION",
+          "MASS_MESSAGING",
+          "FINANCIAL_PROMOTION",
+          "OTHER"
+        ]
+      }
+    }
+  },
+  "required": [
+    "decision",
+    "proposed_text",
+    "rationale",
+    "confidence",
+    "relevant_event_ids",
+    "safety_flags"
+  ],
+  "additionalProperties": false
+}
